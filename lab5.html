@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторная работа №5</title>
+    <meta
+      name="description"
+      content="Лабораторная работа №5: галерея с AJAX-загрузкой, форма отправки температуры и переключение темы."
+    />
+    <script>
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("theme") === "dark" ? "dark" : "light",
+      );
+    </script>
+    <link rel="stylesheet" href="css/lab5.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <button class="button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          Тёмная тема
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Жуков Марк Сергеевич - Лабораторная работа №5</h1>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery__header">
+          <h2 class="section-title" id="gallery-title">Галерея</h2>
+          <button class="button" id="gallery-reload" type="button">Обновить галерею</button>
+        </div>
+        <p class="loader" id="gallery-loader" role="status" hidden>
+          <span class="sr-only">Загрузка изображений</span>
+        </p>
+        <ul class="gallery__grid" id="gallery-grid" aria-busy="false"></ul>
+        <p class="gallery__message" id="gallery-message" hidden></p>
+      </section>
+
+      <section class="temperature" aria-labelledby="temperature-title">
+        <h2 class="section-title" id="temperature-title">Температура в аудитории</h2>
+        <form class="temperature__form" id="temperature-form" action="#" method="post">
+          <div class="temperature__field">
+            <label class="temperature__label" for="temperature-class">Аудитория</label>
+            <input
+              class="temperature__input"
+              type="text"
+              id="temperature-class"
+              name="class"
+              placeholder="Пр-1315"
+              required
+            />
+          </div>
+          <div class="temperature__field">
+            <label class="temperature__label" for="temperature-value">Температура</label>
+            <input
+              class="temperature__input"
+              type="number"
+              id="temperature-value"
+              name="temp"
+              step="0.1"
+              min="-50"
+              max="50"
+              placeholder="20.2"
+              required
+            />
+          </div>
+          <button class="button temperature__submit" id="temperature-submit" type="submit">
+            Отправить
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <div class="toasts" id="toast-container"></div>
+
+    <script src="lab5.js"></script>
+  </body>
+</html>
