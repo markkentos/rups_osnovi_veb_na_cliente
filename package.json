@@ -1,0 +1,19 @@
+{
+  "name": "rups_osnovi_veb_na_cliente",
+  "version": "1.0.0",
+  "description": "Лендинг планетария Celestia",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}
